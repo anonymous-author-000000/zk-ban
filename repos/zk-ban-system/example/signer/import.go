@@ -1,0 +1,19 @@
+package main
+
+import (
+	"github.com/XXXX-1/zk-ban/dump"
+	"github.com/XXXX-1/zk-ban/load"
+	"github.com/spf13/cobra"
+)
+
+var importCmd = &cobra.Command{
+	Use:   "import",
+	Short: "import zk-snark key process in zk-ban",
+	Run: func(cmd *cobra.Command, args []string) {
+		dump.KeyPath = KeyPath + "/"
+
+		load.ReDumpUserKey("", "join")
+		load.ReDumpUserKey("", "sign")
+		load.ReDumpUserKey("sample", "update")
+	},
+}
